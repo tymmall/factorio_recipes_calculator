@@ -2,8 +2,6 @@ from recipes import RECIPES, MACHINES
 from collections import defaultdict
 
 
-
-
 def machines_needed(item, rate, machine):
     recipe = RECIPES[item]
     speed = MACHINES[machine]
