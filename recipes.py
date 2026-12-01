@@ -37,3 +37,11 @@ MACHINES = {
     "assembler-3": 1.25,
     "electric-furnace": 2,
 }
+
+
+BELTS = {
+    "yellow": 15,
+    "red": 30,
+    "blue": 45,
+    "turbo": 60
+}

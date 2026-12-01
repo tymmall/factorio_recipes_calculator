@@ -1,7 +1,7 @@
 from collections import defaultdict
 import math
 
-from recipes import RECIPES
+from recipes import RECIPES, BELTS
 from calculator import calculate, machines_needed
 
 while True:
@@ -38,3 +38,12 @@ for name, r in totals.items():
     count = machines_needed(name, r, machine)
     whole = math.ceil(round(count, 6))
     print(f"{name:<26}{r:>12.2f}{r * 60:>12.0f}{whole:>10}  {machine} ({count:.2f})")
+
+    print()
+print("Belts needed (items per second per belt):")
+print(f"{'Item':<26}" + "".join(f"{belt:>10}" for belt in BELTS))
+print("-" * (26 + 10 * len(BELTS)))
+
+for name, r in totals.items():
+    belts = "".join(f"{math.ceil(round(r / cap, 6)):>10}" for cap in BELTS.values())
+    print(f"{name:<26}{belts}")
