@@ -1,31 +1,33 @@
 from collections import defaultdict
-from recipes import RECIPES
-from calculator import calculate, machines_needed
 import math
 
-print(f"{'Item':<26}{'per second':>8}{'per minute':>9}{'machines':>9}  type")
-print("-" * 70)
+from recipes import RECIPES
+from calculator import calculate, machines_needed
 
-for name, r in totals.items():
-    if name not in RECIPES:
-        print(f"{name:<26}{r:>8.2f}{r * 60:>9.0f}{'-':>9}  material")
-        continue
+while True:
+    item = input("What do you want to produce? ").strip()
+    if item in RECIPES:
+        break
+    print("Unknown item. Available:", ", ".join(RECIPES))
 
-    if name.endswith("-plate"):
-        machine = "electric-furnace"
-    else:
-        machine = "assembler-2"
-
-    count = machines_needed(name, r, machine)
-    whole = math.ceil(round(count, 6))
-    print(f"{name:<26}{r:>8.2f}{r * 60:>9.0f}{whole:>9}  {machine} ({count:.2f})")
+while True:
+    try:
+        rate = float(input("How many per second? ").replace(",", "."))
+        if rate > 0:
+            break
+        print("Enter a number greater than 0.")
+    except ValueError:
+        print("That's not a number, try again.")
 
 totals = defaultdict(float)
 calculate(item, rate, totals)
 
+print(f"{'Item':<26}{'per second':>12}{'per minute':>12}{'machines':>10}  type")
+print("-" * 80)
+
 for name, r in totals.items():
     if name not in RECIPES:
-        print(f"{name}: {r:.2f}/s (material)")
+        print(f"{name:<26}{r:>12.2f}{r * 60:>12.0f}{'-':>10}  material")
         continue
 
     if name.endswith("-plate"):
@@ -35,4 +37,4 @@ for name, r in totals.items():
 
     count = machines_needed(name, r, machine)
     whole = math.ceil(round(count, 6))
-    print(f"{name}: {r:.2f}/s, {count:.2f} x {machine}")
+    print(f"{name:<26}{r:>12.2f}{r * 60:>12.0f}{whole:>10}  {machine} ({count:.2f})")
